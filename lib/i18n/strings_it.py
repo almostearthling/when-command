@@ -312,7 +312,7 @@ UI_POPUP_WARNFIXCONFIG = f"Uno o più elementi non sono stati riconosciuti: se l
 UI_ABOUT_TITLE = "Informazioni"
 UI_ABOUT_APP_VERSION = "Versione applicazione"
 UI_ABOUT_WHENEVER_VERSION = "Versione scheduler"
-UI_ABOUT_TEXT = f"Utilità di configurazione e avvio di <b>{UI_WHENEVER}</b>,\nper consentire l'esecuzione e l'interazione con\nil tool di automazione in un ambiente desktop."
+UI_ABOUT_TEXT = f"Utilità di configurazione e avvio di '{UI_WHENEVER}',\nper consentire l'esecuzione e l'interazione con\nil tool di automazione in un ambiente desktop."
 
 
 # tray icon menu entries

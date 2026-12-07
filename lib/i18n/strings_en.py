@@ -317,7 +317,7 @@ UI_ABOUT_TITLE = "About"
 UI_ABOUT_APP_VERSION = "Application version"
 UI_ABOUT_WHENEVER_VERSION = "Scheduler version"
 UI_ABOUT_TEXT = f"""\
-Configuration utility and wrapper for <b>{UI_WHENEVER}</b>,
+Configuration utility and wrapper for '{UI_WHENEVER}',
 designed to help running and interacting with the
 automation tool in a desktop environment.
 """

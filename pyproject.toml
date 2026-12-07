@@ -1,13 +1,13 @@
 [project]
 name = "when"
-version = "2.1.12"
+version = "2.1.13"
 description = "Interface for the **whenever** automation tool"
 authors = [
     { name = "Francesco Garosi", email = "francesco.garosi@gmail.com" },
 ]
 license = 'BSD 3-Clause "New" or "Revised" License'
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.scripts]
 when = "when.when:main"
@@ -23,10 +23,10 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 chlorophyll = "^0.4.2"
 dbus-python = { version = "^1.3.2", markers = "sys_platform == 'linux'" }
-pillow = "^12.3.0"
+pillow = "^13.0.0"
 darkdetect = "^0.8.0"
 Pygments = "^2.19.2"
 pygobject = { version = "3.50.0", markers = "sys_platform == 'linux'" }
@@ -35,8 +35,8 @@ pystray = "^0.19.5"
 pywin32 = { version = ">=308", markers = "sys_platform == 'win32'" }
 requests = "^2.32.5"
 rich = "^13.9.4"
-semver = "^3.0.4"
-tkhtmlview = "^0.3.2"
+semver = "^3.2.1"
+# tkhtmlview = "^0.3.2"
 tklinenums = "^1.7.1"
 tomlkit = "^0.14.0"
 tomlkit-extras = "^0.2.0"
