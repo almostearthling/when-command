@@ -51,6 +51,10 @@ These steps can be followed on recent Linux distributions that derive from Debia
                     python3-tk python3-pip pipx
    ```
 
+   :::{tip}
+   On older Ubuntu/Mint distributions, such as _Ubuntu LTS 22.04_, you might want to install the _Python 3.11_ release from the [Deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa): in this case `pipx` has to be installed by explicitly typing `python3.11 -m pip install pipx`, and the command to be used instead of `pipx` becomes `python -m pipx`.
+   :::
+
    On Debian, specifically, the _introspection_ package is called `libgirepository1.0-dev` instead of `libgirepository-1.0-dev`, and an extra package is needed (the _Gnome shell extension manager_) so use the following command:
 
    ```shell
