@@ -2,7 +2,7 @@
 
 import re
 
-from shlex import split as arg_split, quote
+from shlex import split as arg_split
 from os.path import normpath
 
 import tkinter as tk
@@ -356,7 +356,7 @@ class form_CommandCondition(form_Condition):
         self.data_set(
             "command_arguments",
             (
-                " ".join(quote(x) for x in self._item.command_arguments)
+                " ".join(self._item.command_arguments)
                 if self._item.command_arguments
                 else None
             ),

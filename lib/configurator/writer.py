@@ -7,10 +7,34 @@ from time import strftime
 from ..utility import is_private_item_name
 from ..i18n.strings import UI_APP
 
-
 # the comment text constants for the configuration file are defined here
 COMMENT_PUBLIC_SECTION = "global parameters and user defined items"
 COMMENT_PRIVATE_ITEMS = "private items: please do not modify below this line"
+
+
+# these two (horrible) hacks will help clean up the resulting document
+# just keep double empty lines when found
+def _strip_extra_newlines(s: str) -> str:
+    while s.find("\n\n\n\n") >= 0:
+        s = s.replace("\n\n\n\n", "\n\n\n")
+    return s
+
+# only keep the last instance of the private comment
+def _strip_extra_priv_comments(s: str) -> str:
+    cmt = comment(COMMENT_PRIVATE_ITEMS).as_string().rstrip()
+    li = reversed(s.split("\n"))
+    lres = []
+    found = False
+    for x in li:
+        if x == cmt:
+            if not found:
+                found = True
+                lres.append(cmt)
+            else:
+                pass
+        else:
+            lres.append(x)
+    return "\n".join(reversed(lres))
 
 
 # all items have an `as_table()` utility that converts them to TOML tables
@@ -53,12 +77,13 @@ def write_whenever_config(filename, tasks, conditions, events, globals):
             t.append(elem.as_table())
     doc.append("event", t)
     priv.append("event", p)
+    contents = _strip_extra_newlines(
+        _strip_extra_priv_comments(
+            "\n".join([head.as_string(), doc.as_string(), priv.as_string()])
+        )
+    )
     with open(filename, "w") as f:
-        f.write(head.as_string())
-        f.write("\n")
-        f.write(doc.as_string())
-        f.write("\n")
-        f.write(priv.as_string())
+        f.write(contents)
 
 
 # end.

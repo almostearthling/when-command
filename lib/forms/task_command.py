@@ -4,7 +4,7 @@ from os.path import normpath
 
 from ..i18n.strings import *
 
-from shlex import split as arg_split, quote
+from shlex import split as arg_split
 
 import tkinter as tk
 import ttkbootstrap as ttk
@@ -322,7 +322,7 @@ class form_CommandTask(form_Task):
         self.data_set(
             "command_arguments",
             (
-                " ".join(quote(x) for x in self._item.command_arguments)
+                " ".join(self._item.command_arguments)
                 if self._item.command_arguments
                 else None
             ),
