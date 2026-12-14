@@ -11,6 +11,21 @@ from .ui import *
 
 from ..repocfg import AppConfig
 from ..utility import get_whenever_version, get_image
+from ..platform import *
+
+# font sizes
+if is_windows():
+    FONT_TITLE = 20
+    FONT_TXT = 12
+    FONT_VER = 9
+# elif is_mac():
+#     FONT_TITLE = 20
+#     FONT_TXT = 12
+#     FONT_VER = 9
+else:
+    FONT_TITLE = 18
+    FONT_TXT = 10
+    FONT_VER = 8
 
 
 class AboutBox(ApplicationForm):
@@ -35,14 +50,14 @@ class AboutBox(ApplicationForm):
         atxt = ttk.Frame(area)
 
         l_txtTitle = ttk.Label(
-            atxt, text=UI_APP, font=tkfont.Font(size=20, weight="bold")
+            atxt, text=UI_APP, font=tkfont.Font(size=FONT_TITLE, weight="bold")
         )
-        l_txtDesc = ttk.Label(atxt, text=UI_ABOUT_TEXT, font=tkfont.Font(size=12))
+        l_txtDesc = ttk.Label(atxt, text=UI_ABOUT_TEXT, font=tkfont.Font(size=FONT_TXT))
         fill1 = ttk.Frame(atxt)
         l_txtAppVer = ttk.Label(
             atxt,
             text="%s: %s" % (UI_ABOUT_APP_VERSION, appversion),
-            font=tkfont.Font(slant="italic", size=9),
+            font=tkfont.Font(slant="italic", size=FONT_VER),
         )
         l_txtTitle.grid(row=0, column=0, sticky=tk.NSEW, padx=PAD, pady=PAD)
         l_txtDesc.grid(row=1, column=0, sticky=tk.NSEW, padx=PAD, pady=PAD)
@@ -52,7 +67,7 @@ class AboutBox(ApplicationForm):
             l_txtSchedVer = ttk.Label(
                 atxt,
                 text="%s: %s" % (UI_ABOUT_WHENEVER_VERSION, schedversion),
-                font=tkfont.Font(slant="italic", size=9),
+                font=tkfont.Font(slant="italic", size=FONT_VER),
             )
             l_txtSchedVer.grid(row=4, column=0, sticky=tk.NSEW, padx=PAD, pady=PAD)
         atxt.rowconfigure(2, weight=1)
